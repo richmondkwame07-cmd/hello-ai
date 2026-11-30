@@ -1,0 +1,5 @@
+Rice,45,55
+Cooking Oil,30,40
+Tinned Tomatoes,8,12
+Sugar,15,18
+Kenkey,2,3
