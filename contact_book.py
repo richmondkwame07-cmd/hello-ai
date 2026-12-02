@@ -70,8 +70,10 @@ def main():
         print(" 2. Search for a contact")
         print(" 3. List all contacts")
         print(" 4. Count by location")
-        print("5. Quit")
-        choice = input("Enter 1, 2, 3, 4, or 5: ")
+        print("5. Delete a contact")
+        print(" 6. Edit a contact")
+        print(" 7. Quit")
+        choice = input("Enter 1, 2, 3, 4, 5, 6, or 7: ")
         if choice == "1":
             add_contact(contacts)
         elif choice == "2":
@@ -81,10 +83,14 @@ def main():
         elif choice == "4":
             count_by_location(contacts)
         elif choice == "5":
+            delete_contact(contacts)
+        elif choice == "6":
+            edit_contact(contacts)
+        elif choice == "7":
             print("Goodbye!")
             break
         else:
-            print(" Please enter 1, 2, 3, 4, or 5.")
+            print(" Please enter 1, 2, 3, 4, 5, 6, or 7.")
 
 def count_by_location(contacts):
     print()
@@ -100,7 +106,49 @@ def count_by_location(contacts):
             location_counts[location] = 1
         print(" contacts by location:")
         for location, count in location_counts.items():
-            print(f"  {location}: {count}")   
+            print(f"  {location}: {count}") 
+def delete_contact(contacts):
+    if not contacts:
+        print(" No contacts to delete.")
+        return
+    list_contacts(contacts)
+    try:
+        number = int(input("Enter the number of the contact to delete: "))
+        index = number - 1
+        if 0 <= index < len(contacts):
+            removed = contacts.pop(index)
+            save_contacts(contacts)
+            print(f" Deleted {removed['name']}.")
+        else:
+            print(" Invalid contact number.")
+    except ValueError:
+        print(" please enter a valid number.")
+def edit_contact(contacts):
+    if not contacts:
+        print(" No contacts to edit.")
+        return
+    list_contacts(contacts)
+    try:
+        number = int(input("Enter the number of the contact to edit: "))
+        index = number - 1
+        if 0 <= index < len(contacts):
+            contact = contacts[index]
+            print(f" Editing {contact['name']}.")
+            new_name = input(f"Enter new name (current: {contact['name']}): ").strip()
+            new_phone = input(f"Enter new phone (current: {contact['phone']}): ").strip()
+            new_location = input(f"Enter new location (current: {contact['location']}): ").strip()
+            if new_name:
+                contact['name'] = new_name
+            if new_phone:
+                contact['phone'] = new_phone
+            if new_location:
+                contact['location'] = new_location
+            save_contacts(contacts)
+            print(f" Updated {contact['name']}.")
+        else:
+            print(" Invalid contact number.")
+    except ValueError:
+        print(" please enter a valid number.")
 if __name__ == "__main__":
     main()
             
